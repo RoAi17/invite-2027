@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Great+Vibes&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#4a0d1c; --maroon2:#2c0610; --wine:#6b1428;
+  --gold:#d9b25f; --gold2:#f3dc9b; --gold3:#a67c2e;
+  --ivory:#fbf3e4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--maroon2);color:var(--ivory);font-family:'Cormorant Garamond','Tiro Devanagari Hindi',serif;font-size:20px;line-height:1.6;overflow-x:hidden}
+body.locked{height:100vh;overflow:hidden}
+.hi{font-family:'Tiro Devanagari Hindi','Cormorant Garamond',serif}
+.gold-text{background:linear-gradient(100deg,var(--gold3),var(--gold2) 40%,var(--gold) 60%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cinzel{font-family:'Cinzel',serif;letter-spacing:.32em;text-transform:uppercase}
+.script{font-family:'Great Vibes','Tiro Devanagari Hindi',cursive;font-weight:400}
+
+/* ---------- Cover doors ---------- */
+#cover{position:fixed;inset:0;z-index:50;display:flex;perspective:1600px;transition:visibility 0s 2.2s}
+#cover.open{visibility:hidden}
+.door{flex:1;position:relative;background:
+  radial-gradient(circle at 50% 50%,rgba(217,178,95,.14),transparent 60%),
+  repeating-linear-gradient(45deg,rgba(217,178,95,.05) 0 2px,transparent 2px 22px),
+  linear-gradient(180deg,var(--wine),var(--maroon2));
+  transition:transform 2s cubic-bezier(.7,0,.2,1);border:0 solid var(--gold);}
+.door.l{transform-origin:left center;border-right-width:2px}
+.door.r{transform-origin:right center;border-left-width:2px}
+#cover.open .door.l{transform:rotateY(-105deg)}
+#cover.open .door.r{transform:rotateY(105deg)}
+.door::after{content:"";position:absolute;inset:22px;border:1px solid rgba(217,178,95,.55);pointer-events:none}
+.door svg{position:absolute;top:50%;width:min(46vw,360px);transform:translateY(-50%);opacity:.8}
+.door.l svg{right:-1px}
+.door.r svg{left:-1px}
+.seal{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;transition:opacity .8s,transform .8s;width:min(86vw,520px)}
+#cover.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.15)}
+.seal .om{font-size:44px;line-height:1;margin-bottom:10px}
+.seal .names{font-size:clamp(46px,9vw,84px);line-height:1.05;margin:.1em 0 .25em}
+.seal .tag{font-size:12px;opacity:.85}
+#enter{margin-top:34px;background:transparent;color:var(--gold2);border:1px solid var(--gold);padding:14px 34px;font:inherit;font-family:'Cinzel',serif;letter-spacing:.3em;font-size:12px;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:.4s}
+#enter:hover{background:var(--gold);color:var(--maroon2)}
+#enter::before{content:"";position:absolute;inset:3px;border:1px solid rgba(217,178,95,.4)}
+
+/* ---------- Top controls ---------- */
+.controls{position:fixed;top:16px;right:16px;z-index:40;display:flex;gap:10px;opacity:0;transition:opacity 1s 2s}
+body.in .controls{opacity:1}
+.controls button{background:rgba(44,6,16,.7);backdrop-filter:blur(6px);border:1px solid var(--gold);color:var(--gold2);height:40px;min-width:40px;padding:0 14px;border-radius:40px;cursor:pointer;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.2em}
+.controls button:hover{background:var(--gold);color:var(--maroon2)}
+
+#petals{position:fixed;inset:0;z-index:30;pointer-events:none}
+
+/* ---------- Sections ---------- */
+section{position:relative;padding:110px 24px;text-align:center}
+.wrap{max-width:980px;margin:0 auto}
+.bg-a{background:radial-gradient(ellipse at top,var(--wine),var(--maroon2) 70%)}
+.bg-b{background:linear-gradient(180deg,var(--maroon2),#1b0309)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal.show{opacity:1;transform:none}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}
+
+.divider{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px auto;color:var(--gold)}
+.divider::before,.divider::after{content:"";height:1px;width:min(26vw,160px);background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+.divider i{font-style:normal;font-size:20px}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:
+   radial-gradient(circle at 50% 30%,rgba(217,178,95,.18),transparent 55%),
+   linear-gradient(180deg,var(--maroon2),var(--maroon) 60%,var(--maroon2));overflow:hidden}
+#hero .mandala{position:absolute;left:50%;top:50%;width:min(150vw,1100px);transform:translate(-50%,-50%);opacity:.12;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#hero .shloka{font-size:clamp(18px,3vw,26px);color:var(--gold2);margin-bottom:22px}
+#hero .blessing{font-size:13px;margin-bottom:26px;opacity:.9}
+#hero h1{font-size:clamp(64px,14vw,150px);line-height:.95;font-weight:400}
+#hero h1 .amp{display:block;font-size:.45em;color:var(--gold);margin:.05em 0}
+#hero .date{margin-top:34px;font-size:clamp(14px,2.4vw,19px)}
+#hero .place{font-style:italic;opacity:.85;margin-top:8px}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+
+/* invite */
+h2{font-weight:400;font-size:clamp(32px,6vw,54px);line-height:1.2;margin-bottom:12px}
+.lede{max-width:640px;margin:0 auto;font-size:clamp(19px,2.6vw,23px);opacity:.92}
+.families{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px}
+.fam small{display:block;font-size:11px;color:var(--gold);margin-bottom:10px}
+.fam p{font-size:clamp(20px,3vw,26px)}
+@media(max-width:640px){.families{grid-template-columns:1fr;gap:28px}}
+
+/* events */
+.events{position:relative;margin-top:70px;display:flex;flex-direction:column;gap:90px}
+.events::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
+.ev{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;text-align:left}
+.ev::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 6px var(--maroon2),0 0 0 7px var(--gold)}
+.ev:nth-child(even) .pic{order:2}
+.ev:nth-child(even) .txt{text-align:right}
+.pic{position:relative;aspect-ratio:3/4;max-width:340px;width:100%;margin:0 auto;border:1px solid var(--gold);border-radius:170px 170px 8px 8px;padding:9px;background:rgba(44,6,16,.6);transition:transform .6s}
+.pic:hover{transform:scale(1.03)}
+.pic .in{width:100%;height:100%;border-radius:162px 162px 4px 4px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:radial-gradient(circle at 50% 35%,rgba(217,178,95,.22),rgba(107,20,40,.5));border:1px dashed rgba(217,178,95,.5)}
+.pic img,.pic video{width:100%;height:100%;object-fit:cover}
+.pic .in .ico{font-size:54px}
+.pic .in small{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);opacity:.8;padding:0 20px;text-align:center}
+.txt h3{font-family:'Great Vibes','Tiro Devanagari Hindi',cursive;font-weight:400;font-size:clamp(46px,7vw,64px);color:var(--gold2);line-height:1.1}
+.txt .when{margin:14px 0 4px;font-size:13px;color:var(--gold)}
+.txt .time{font-size:21px}
+.txt .venue{margin-top:12px;font-style:italic;opacity:.85}
+.txt .note{margin-top:12px;font-size:18px;opacity:.8}
+.txt .tbc{display:inline-block;margin-top:12px;font-size:10px;color:var(--gold);border:1px solid rgba(217,178,95,.5);padding:3px 10px}
+@media(max-width:760px){
+  .events::before{left:20px}.ev::after{left:20px}
+  .ev{grid-template-columns:1fr;gap:26px;padding-left:46px}
+  .ev:nth-child(even) .pic{order:0}.ev:nth-child(even) .txt{text-align:left}
+}
+.btn{display:inline-block;margin-top:44px;border:1px solid var(--gold);padding:14px 30px;color:var(--gold2);text-decoration:none;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;transition:.4s}
+.btn:hover{background:var(--gold);color:var(--maroon2)}
+
+/* countdown */
+.count{display:flex;justify-content:center;gap:clamp(10px,3vw,30px);margin-top:46px;flex-wrap:wrap}
+.count div{width:clamp(70px,18vw,120px);padding:22px 0 16px;border:1px solid rgba(217,178,95,.5);position:relative;background:rgba(44,6,16,.5)}
+.count b{display:block;font-family:'Cinzel',serif;font-weight:400;font-size:clamp(28px,6vw,48px);color:var(--gold2)}
+.count span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+
+footer{padding:90px 24px 70px;text-align:center;background:#150208}
+footer .script{font-size:clamp(46px,9vw,80px)}
+footer p{opacity:.75;margin-top:10px}
+</style>
+</head>
+<body class="locked">
+<div id="pwgate" style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff1de,#ffd9c9 55%,#e9d3f0);font-family:Georgia,serif;color:#6f0f2b;text-align:center;padding:24px">
+<form id="pwform" style="max-width:320px;width:100%"><div style="font-size:42px">&#x1F64F;</div>
+<h2 style="margin:6px 0 4px;font-weight:400;font-size:26px">Wedding Invitation</h2>
+<p style="margin:0 0 18px;font-size:14px;opacity:.8">Enter password to view<br>देखने के लिए पासवर्ड दर्ज करें</p>
+<input id="pwin" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" style="width:100%;box-sizing:border-box;padding:13px 14px;font-size:18px;text-align:center;border:1.5px solid #c99a3d;border-radius:12px;background:#fffaf0;color:#6f0f2b;outline:none">
+<button type="submit" style="margin-top:12px;width:100%;padding:13px;font-size:16px;border:0;border-radius:12px;background:#a82246;color:#fff;letter-spacing:.08em">OPEN</button>
+<div id="pwerr" style="height:20px;margin-top:10px;font-size:13px;color:#b0102f"></div></form></div>
+<script>(function(){var g=document.getElementById('pwgate'),K='inv_ok',H='a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3';
+document.documentElement.style.overflow='hidden';
+function ok(){g.remove();document.documentElement.style.overflow='';try{sessionStorage.setItem(K,'1')}catch(e){}}
+try{if(sessionStorage.getItem(K)==='1'){ok();return}}catch(e){}
+document.getElementById('pwform').onsubmit=function(e){e.preventDefault();var v=document.getElementById('pwin').value.trim();
+ function bad(){document.getElementById('pwerr').textContent='Wrong password / गलत पासवर्ड'}
+ if(window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(b){var h=Array.from(new Uint8Array(b)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('');h===H?ok():bad()})}else{v==='123'?ok():bad()}};})();</script>
+
+
+<!-- ================= COVER ================= -->
+<div id="cover">
+  <div class="door l"><svg viewBox="0 0 200 400" fill="none" stroke="#d9b25f" stroke-width="1.2"><g id="ornL"><path d="M200 20V380M200 200C140 160 120 100 200 60M200 200C140 240 120 300 200 340M200 200C100 170 70 120 120 70M200 200C100 230 70 280 120 330"/><circle cx="200" cy="200" r="26"/><circle cx="200" cy="200" r="44"/></g></svg></div>
+  <div class="door r"><svg viewBox="0 0 200 400" fill="none" stroke="#d9b25f" stroke-width="1.2" style="transform:translateY(-50%) scaleX(-1)"><use href="#ornL"/></svg></div>
+  <div class="seal">
+    <div class="om gold-text hi" data-i18n="om">ॐ</div>
+    <div class="cinzel tag gold-text" data-i18n="cover_tag">The wedding of</div>
+    <div class="script names gold-text" data-name="both"></div>
+    <button id="enter" data-i18n="enter">Open Invitation</button>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="music" aria-label="Toggle music">♪ ON</button>
+  <button id="lang" aria-label="Toggle language">हिं</button>
+</div>
+<canvas id="petals"></canvas>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <svg class="mandala" viewBox="-200 -200 400 400" fill="none" stroke="#d9b25f" stroke-width=".8">
+    <g id="petalset"><path d="M0 -190C30 -140 30 -90 0 -50C-30 -90 -30 -140 0 -190Z"/></g>
+    <g transform="rotate(15)"><use href="#petalset"/></g><g transform="rotate(30)"><use href="#petalset"/></g>
+    <g transform="rotate(45)"><use href="#petalset"/></g><g transform="rotate(60)"><use href="#petalset"/></g>
+    <g transform="rotate(75)"><use href="#petalset"/></g><g transform="rotate(90)"><use href="#petalset"/></g>
+    <g transform="rotate(105)"><use href="#petalset"/></g><g transform="rotate(120)"><use href="#petalset"/></g>
+    <g transform="rotate(135)"><use href="#petalset"/></g><g transform="rotate(150)"><use href="#petalset"/></g>
+    <g transform="rotate(165)"><use href="#petalset"/></g><use href="#petalset"/>
+    <g transform="rotate(180)"><use href="#petalset"/></g><g transform="rotate(195)"><use href="#petalset"/></g>
+    <g transform="rotate(210)"><use href="#petalset"/></g><g transform="rotate(225)"><use href="#petalset"/></g>
+    <g transform="rotate(240)"><use href="#petalset"/></g><g transform="rotate(255)"><use href="#petalset"/></g>
+    <g transform="rotate(270)"><use href="#petalset"/></g><g transform="rotate(285)"><use href="#petalset"/></g>
+    <g transform="rotate(300)"><use href="#petalset"/></g><g transform="rotate(315)"><use href="#petalset"/></g>
+    <g transform="rotate(330)"><use href="#petalset"/></g><g transform="rotate(345)"><use href="#petalset"/></g>
+    <circle r="40"/><circle r="30"/><circle r="198"/>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <div class="shloka hi reveal" data-i18n="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</div>
+    <div class="cinzel blessing gold-text reveal d1" data-i18n="blessing">With blessings and joyful hearts</div>
+    <h1 class="script gold-text reveal d2"><span data-name="groom"></span><span class="amp">&amp;</span><span data-name="bride"></span></h1>
+    <div class="cinzel date reveal d3"><span id="heroDate"></span></div>
+    <div class="place reveal d3" id="heroPlace"></div>
+  </div>
+  <div class="cinzel scroll" data-i18n="scroll">Scroll</div>
+</section>
+
+<!-- ================= INVITE ================= -->
+<section class="bg-a">
+  <div class="wrap">
+    <div class="cinzel gold-text reveal" style="font-size:13px" data-i18n="note_label">A note from us</div>
+    <div class="divider reveal"><i>❖</i></div>
+    <h2 class="script gold-text reveal d1" style="font-size:clamp(44px,8vw,76px)" data-i18n="note_title">Some celebrations are meant to be shared</h2>
+    <p class="lede reveal d2" data-i18n="note_body">Life feels more beautiful when surrounded by the people we love. As we begin this new chapter, we would be deeply honoured to have you with us for our special celebrations.</p>
+    <div class="families reveal d2">
+      <div class="fam"><small class="cinzel" data-i18n="son_of">Son of</small><p id="groomFam"></p></div>
+      <div class="fam"><small class="cinzel" data-i18n="daughter_of">Daughter of</small><p id="brideFam"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="bg-b">
+  <div class="wrap">
+    <div class="cinzel gold-text reveal" style="font-size:13px" data-i18n="cel_label">Our celebrations</div>
+    <div class="divider reveal"><i>❖</i></div>
+    <h2 class="reveal d1" data-i18n="cel_title">Join us for the festivities</h2>
+    <div class="events" id="events"></div>
+    <a class="btn reveal" id="mapBtn" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
+  </div>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section class="bg-a">
+  <div class="wrap">
+    <h2 class="script gold-text reveal" style="font-size:clamp(44px,8vw,76px)" data-i18n="count_title">The day is almost here</h2>
+    <div class="count reveal d1">
+      <div><b id="cd">00</b><span data-i18n="days">Days</span></div>
+      <div><b id="ch">00</b><span data-i18n="hours">Hours</span></div>
+      <div><b id="cm">00</b><span data-i18n="mins">Minutes</span></div>
+      <div><b id="cs">00</b><span data-i18n="secs">Seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="script gold-text" data-name="both"></div>
+  <p data-i18n="foot">Two souls, one journey, a lifetime ahead.</p>
+  <div class="divider"><i>❖</i></div>
+  <p class="cinzel" style="font-size:11px" data-i18n="foot2">With love and gratitude</p>
+</footer>
+
+<audio id="audio" loop preload="none"></audio>
+
+<script src="details.js"></script>
+<script>
+/* =====================================================================
+   EDIT THIS BLOCK ONLY — all names, dates, venues and text live here.
+   ===================================================================== */
+const CONFIG = {
+  groom: { en:"Aarav", hi:"आरव", family:{ en:"Mrs Sunita & Mr Rakesh Sharma", hi:"श्रीमती सुनीता एवं श्री राकेश शर्मा" } },
+  bride: { en:"Meera", hi:"मीरा", family:{ en:"Mrs Kavita & Mr Anil Verma", hi:"श्रीमती कविता एवं श्री अनिल वर्मा" } },
+  // The countdown runs to this moment (local time)
+  weddingDate: "2027-02-20T19:00:00",
+  mapUrl: "https://maps.google.com/?q=Your+Venue+Name",
+  musicSrc: "",   // e.g. "music.mp3" — put an mp3 next to this file. Empty = music button hidden.
+  heroPlace: { en:"Venue Name, City", hi:"स्थल का नाम, शहर" },
+  heroDate:  { en:"20 February 2027", hi:"२० फरवरी २०२७" },
+  events: [
+    { icon:"🏠", img:"", slot:{en:"Your house photo here",hi:"आपके घर की फ़ोटो"},
+      name:{en:"House Opening",hi:"गृह प्रवेश"}, date:{en:"15 February 2027",hi:"१५ फरवरी २०२७"}, time:{en:"Morning onwards",hi:"प्रातः से"},
+      venue:{en:"Our new home, City",hi:"हमारा नया घर, शहर"}, note:{en:"Followed by Ramayan Path & Puja. Join us to bless our new home.",hi:"रामायण पाठ एवं पूजा सहित। नए घर को आशीर्वाद देने पधारें।"} },
+    { icon:"🌼", img:"", tbc:true, slot:{en:"Couple animated pic",hi:"जोड़े का एनिमेटेड चित्र"},
+      name:{en:"Haldi",hi:"हल्दी"}, date:{en:"18 February 2027",hi:"१८ फरवरी २०२७"}, time:{en:"11:00 AM onwards",hi:"सुबह ११:०० बजे से"},
+      venue:{en:"Venue Name, City",hi:"स्थल का नाम, शहर"}, note:{en:"Colours of joy, traditions of togetherness.",hi:"खुशियों के रंग, अपनों का संग।"} },
+    { icon:"🔥", img:"", slot:{en:"Couple animated pic",hi:"जोड़े का एनिमेटेड चित्र"},
+      name:{en:"Wedding",hi:"विवाह"}, date:{en:"20 February 2027",hi:"२० फरवरी २०२७"}, time:{en:"7:00 PM onwards",hi:"शाम ७:०० बजे से"},
+      venue:{en:"Venue Name, City",hi:"स्थल का नाम, शहर"}, note:{en:"Sacred promises, a lifetime of companionship.",hi:"पवित्र वचन, जीवनभर का साथ।"} },
+    { icon:"🪔", img:"", slot:{en:"Animated pic",hi:"एनिमेटेड चित्र"},
+      name:{en:"Bahu Dhooj",hi:"बहू धूज"}, date:{en:"24 February 2027",hi:"२४ फरवरी २०२७"}, time:{en:"Time to be announced",hi:"समय शीघ्र सूचित होगा"},
+      venue:{en:"Venue Name, City",hi:"स्थल का नाम, शहर"}, note:{en:"Welcoming the new bride into the family.",hi:"नई बहू का परिवार में स्वागत।"} }
+  ]
+};
+
+/* Names come from details.js (kept private, edit that file) */
+(function(){
+  const D=window.DETAILS; if(!D) return;
+  const pick=(o,l)=>(o&&(o[l]||o.en))||"";
+  [["groom",D.groom],["bride",D.bride]].forEach(([k,p])=>{
+    if(!p) return;
+    CONFIG[k].en=pick(p.name,"en"); CONFIG[k].hi=pick(p.name,"hi");
+    CONFIG[k].family={
+      en:"Mrs "+pick(p.mother,"en")+" & Mr "+pick(p.father,"en"),
+      hi:"श्रीमती "+pick(p.mother,"hi")+" एवं श्री "+pick(p.father,"hi")
+    };
+  });
+})();
+
+const T = {
+  en:{om:"ॐ",cover_tag:"The wedding of",enter:"Open Invitation",
+    shloka:"वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+    blessing:"With blessings and joyful hearts",scroll:"Scroll",
+    note_label:"A note from us",note_title:"Some celebrations are meant to be shared",
+    note_body:"Life feels more beautiful when surrounded by the people we love. As we begin this new chapter, we would be deeply honoured to have you with us for our special celebrations.",
+    son_of:"Son of",daughter_of:"Daughter of",cel_label:"Our celebrations",cel_title:"Join us for the festivities",
+    directions:"Get Directions",count_title:"The day is almost here",days:"Days",hours:"Hours",mins:"Minutes",secs:"Seconds",
+    foot:"Two souls, one journey, a lifetime ahead.",foot2:"With love and gratitude"},
+  hi:{om:"ॐ",cover_tag:"शुभ विवाह",enter:"निमंत्रण खोलें",
+    shloka:"वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+    blessing:"आशीर्वाद एवं स्नेह सहित",scroll:"नीचे जाएँ",
+    note_label:"हमारी ओर से",note_title:"कुछ उत्सव साझा करने के लिए ही होते हैं",
+    note_body:"अपनों के साथ जीवन और भी सुंदर लगता है। इस नए सफ़र की शुरुआत पर हमें आपकी उपस्थिति का हार्दिक इंतज़ार रहेगा।",
+    son_of:"सुपुत्र",daughter_of:"सुपुत्री",cel_label:"हमारे उत्सव",cel_title:"हमारी खुशियों में शामिल हों",
+    directions:"रास्ता देखें",count_title:"वह दिन अब दूर नहीं",days:"दिन",hours:"घंटे",mins:"मिनट",secs:"सेकंड",
+    foot:"दो आत्माएँ, एक सफ़र, जीवनभर का साथ।",foot2:"स्नेह एवं आभार सहित"}
+};
+
+let lang = "en";
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+
+function render(){
+  document.documentElement.lang = lang;
+  document.body.classList.toggle('hi', lang==="hi");
+  $$('[data-i18n]').forEach(el=>{ const v=T[lang][el.dataset.i18n]; if(v!==undefined) el.innerHTML=v; });
+  const g=CONFIG.groom[lang], b=CONFIG.bride[lang];
+  $$('[data-name=groom]').forEach(e=>e.textContent=g);
+  $$('[data-name=bride]').forEach(e=>e.textContent=b);
+  $$('[data-name=both]').forEach(e=>e.textContent=g+" & "+b);
+  $('#groomFam').textContent=CONFIG.groom.family[lang];
+  $('#brideFam').textContent=CONFIG.bride.family[lang];
+  $('#heroDate').textContent=CONFIG.heroDate[lang];
+  $('#heroPlace').textContent=CONFIG.heroPlace[lang];
+  $('#mapBtn').href=CONFIG.mapUrl;
+  $('#events').innerHTML = CONFIG.events.map((e,i)=>`
+    <div class="ev reveal show">
+      <div class="pic"><div class="in">${e.img?`<img src="${e.img}" alt="${e.name[lang]}">`:`<span class="ico">${e.icon}</span><small>${e.slot[lang]}</small>`}</div></div>
+      <div class="txt">
+        <h3>${e.name[lang]}</h3>
+        <div class="cinzel when">${e.date[lang]}</div>
+        <div class="time">${e.time[lang]}</div>
+        <div class="venue">${e.venue[lang]}</div>
+        <div class="note">${e.note[lang]}</div>
+        ${e.tbc?`<span class="cinzel tbc">${lang==="en"?"Date to be confirmed":"तिथि शीघ्र सूचित की जाएगी"}</span>`:''}
+      </div>
+    </div>`).join('');
+  $('#lang').textContent = lang==="en" ? "हिं" : "EN";
+  document.title = g+" & "+b+" | "+(lang==="en"?"Wedding Invitation":"विवाह निमंत्रण");
+  observe();
+}
+$('#lang').onclick=()=>{ lang = lang==="en"?"hi":"en"; render(); };
+
+/* scroll reveal */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} }),{threshold:.15});
+function observe(){ $$('.reveal:not(.show)').forEach(el=>io.observe(el)); }
+
+/* cover */
+const audio=$('#audio');
+if(CONFIG.musicSrc){ audio.src=CONFIG.musicSrc; } else { $('#music').style.display='none'; }
+let playing=false;
+function setMusic(on){ if(!CONFIG.musicSrc) return; playing=on; on?audio.play().catch(()=>{playing=false}):audio.pause(); $('#music').textContent = playing?"♪ ON":"♪ OFF"; }
+$('#music').onclick=()=>setMusic(!playing);
+$('#enter').onclick=()=>{
+  $('#cover').classList.add('open');
+  document.body.classList.remove('locked'); document.body.classList.add('in');
+  setMusic(true); window.scrollTo(0,0);
+  setTimeout(()=>$$('#hero .reveal').forEach(e=>e.classList.add('show')),900);
+};
+
+/* countdown */
+const target=new Date(CONFIG.weddingDate).getTime();
+function tick(){
+  let d=Math.max(0,target-Date.now()), p=n=>String(n).padStart(2,'0');
+  $('#cd').textContent=p(Math.floor(d/864e5)); $('#ch').textContent=p(Math.floor(d/36e5)%24);
+  $('#cm').textContent=p(Math.floor(d/6e4)%60); $('#cs').textContent=p(Math.floor(d/1e3)%60);
+}
+setInterval(tick,1000); tick();
+
+/* falling petals */
+const cv=$('#petals'), cx=cv.getContext('2d'); let W,H,P=[];
+function size(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+addEventListener('resize',size); size();
+const cols=['#e8a33d','#d9b25f','#c2185b','#f3dc9b','#e07a3f'];
+for(let i=0;i<34;i++) P.push({x:Math.random()*W,y:Math.random()*H,r:5+Math.random()*7,s:.5+Math.random()*1.1,w:Math.random()*Math.PI*2,c:cols[i%cols.length],a:.35+Math.random()*.4});
+(function loop(){
+  cx.clearRect(0,0,W,H);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) P.forEach(p=>{
+    p.y+=p.s; p.w+=.02; p.x+=Math.sin(p.w)*.7; if(p.y>H+20){p.y=-20;p.x=Math.random()*W;}
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.w); cx.globalAlpha=p.a; cx.fillStyle=p.c;
+    cx.beginPath(); cx.ellipse(0,0,p.r,p.r*.55,0,0,7); cx.fill(); cx.restore();
+  });
+  requestAnimationFrame(loop);
+})();
+
+render();
+</script>
+</body>
+</html>
