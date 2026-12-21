@@ -6,15 +6,15 @@
 window.DETAILS = {
 
   groom: {
-    name:   { en: "Rahul",  hi: "आरव" },
-    father: { en: "Ramnihor Yadav", hi: "राकेश शर्मा" },
-    mother: { en: "Chinta Devi", hi: "सुनीता शर्मा" }
+    name:   { en: "Rahul",  hi: "राहुल" },
+    father: { en: "Ramnihor Yadav", hi: "रामनिहोर यादव" },
+    mother: { en: "Chinta Devi", hi: "चिंता देवी" }
   },
 
   bride: {
-    name:   { en: "Meera", hi: "मीरा" },
-    father: { en: "Anil Verma",  hi: "अनिल वर्मा" },
-    mother: { en: "Kavita Verma", hi: "कविता वर्मा" }
+    name:   { en: "Kanishka", hi: "कनिष्का" },
+    father: { en: "Soon",  hi: "----" },
+    mother: { en: "Soon", hi: "----" }
   }
 
 };
