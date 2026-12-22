@@ -19,9 +19,10 @@ body{font-family:'Cinzel',serif;color:#7d1230}
 
 /* the stage keeps the picture's exact shape; children are placed in % of the picture */
 .stage{position:absolute;left:50%;top:0;height:calc(var(--vh)*100);width:calc(var(--vh)*100*.5628);translate:-50% 0;container-type:inline-size;overflow:hidden;
-  background:url(images/palace.jpg) center/100% 100% no-repeat;transform-origin:50% 40%;transition:transform 1.4s ease,opacity .9s ease .35s}
+  background:url(images/palace.jpg) center/100% 100% no-repeat;transform-origin:50% 42%;transition:transform 1.3s cubic-bezier(.22,.61,.36,1);will-change:transform}
 .stage>*{position:absolute}
-.cover.open .stage{transform:scale(1.06);opacity:0}
+.cover.open .stage{transform:scale(1.09)}
+.cover.gone{visibility:hidden}
 
 /* soft light behind the writing so it always reads on the sky */
 .skyglow{left:50%;top:18%;width:96cqw;height:38%;translate:-50% 0;background:radial-gradient(ellipse at 50% 50%,rgba(255,238,226,.55),rgba(255,238,226,.22) 55%,transparent 75%);pointer-events:none}
@@ -55,9 +56,10 @@ body{font-family:'Cinzel',serif;color:#7d1230}
 #open:hover img{transform:scale(1.05)}
 @keyframes ring{0%{transform:scale(.8);opacity:.95}100%{transform:scale(1.6);opacity:0}}
 .sloka{left:50%;top:81.4%;translate:-50% 0;white-space:nowrap;text-align:center;font-family:'Tiro Devanagari Hindi',serif;font-size:2.9cqw;line-height:1.6;color:#6e1230;padding:1.8cqw 5cqw;border-radius:4cqw;background:radial-gradient(ellipse at center,rgba(255,246,236,.9),rgba(255,246,236,.78));border:1px solid rgba(184,134,47,.45);box-shadow:0 4px 14px rgba(125,18,48,.15)}
+#cover{cursor:pointer}
 .hint{left:50%;top:90.6%;translate:-50% 0;white-space:nowrap;text-align:center;font-size:3cqw;letter-spacing:.3em;padding:2.2cqw 5cqw 2.2cqw 5.3cqw;border-radius:99px;background:rgba(255,246,236,.82);border:1px solid rgba(184,134,47,.6);color:var(--maroon);font-weight:500;animation:bob 2.4s ease-in-out infinite;box-shadow:0 4px 14px rgba(125,18,48,.18)}
 @keyframes bob{50%{transform:translateY(-4px)}}
-.cover.open .skyglow,.cover.open .rays,.cover.open .ganesha,.cover.open .sloka,.cover.open .label,.cover.open .names,.cover.open .date,.cover.open .orn,.cover.open .hint,.cover.open #open{transition:opacity .6s;opacity:0}
+.cover.open .hint,.cover.open .sloka,.cover.open #open{transition:opacity .3s ease;opacity:0}
 
 canvas#petals{position:fixed;inset:0;pointer-events:none;z-index:3}
 .lang{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:27;width:40px;height:40px;border-radius:50%;border:1.5px solid #c99a3d;background:rgba(255,250,240,.9);color:var(--maroon);font:500 15px 'Tiro Devanagari Hindi',serif;cursor:pointer}
@@ -66,11 +68,11 @@ canvas#petals{position:fixed;inset:0;pointer-events:none;z-index:3}
 
 /* ===== inner pages ===== */
 #inner{position:fixed;inset:0;z-index:25;display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#fbe9de;scroll-behavior:smooth}
-#inner.show{display:block;animation:fadein 1s ease both}
+#inner.show{display:block;animation:fadein .8s cubic-bezier(.4,0,.2,1) .2s both}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 #innerbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,246,238,.92),rgba(255,242,232,.95)),url(images/palace.jpg) center top/cover}
 .pg{max-width:470px;margin:0 auto;padding:78px clamp(14px,5vw,24px) 70px;text-align:center;position:relative}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
 .rv.in{opacity:1;transform:none}
 .mono{width:104px;height:auto;display:block;margin:0 auto 6px;filter:drop-shadow(0 2px 5px rgba(90,10,30,.2))}
 .tiny{font-size:12.5px;letter-spacing:.24em;color:#5c300c;font-weight:600;padding-left:.24em}
@@ -186,7 +188,8 @@ html[lang=hi] .mh1,html[lang=hi] .mh2,html[lang=hi] .sec-t,html[lang=hi] .arch h
 .pg.end .endart{position:absolute;z-index:0;left:0;right:0;bottom:0;height:142cqw;background:url(images/ghat.jpg) bottom/100% auto no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
 .seesoon{margin-top:26px;font-size:13px;letter-spacing:.32em;color:#4e0f26;font-weight:700;padding-left:.32em}
 .heart{display:block;width:22px;height:20px;margin:14px auto 0}
-.endnames{font-family:'Great Vibes',cursive;font-size:clamp(40px,11.5vw,54px);line-height:1.2;color:#6b0f2a;margin-top:12px;white-space:nowrap}
+.endnames{font-family:'Great Vibes',cursive;font-size:clamp(32px,9.6vw,44px);line-height:1.25;color:#6b0f2a;margin-top:12px;white-space:nowrap;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:.18em}
+.endnames .l{text-align:right}.endnames .r{text-align:left}.endnames i{font-style:normal;color:#b8862f;font-size:.8em}
 html[lang=hi] .seesoon{letter-spacing:.08em}
 #back{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:26;width:40px;height:40px;border-radius:50%;border:1.5px solid #c99a3d;background:rgba(255,250,240,.92);color:var(--maroon);font-size:18px;cursor:pointer;display:none}
 #inner.show~#back{display:block}
@@ -354,7 +357,7 @@ function renderMore(g,b){
   $('#venue').innerHTML=(vn||va)?((vn?'<div class="vname">'+esc(vn)+'</div>':'')+(va?'<div class="vtxt">'+esc(va)+'</div>':'')):'<div class="vtxt">'+L.vsoon+'</div>';
   if(V.map)$('#venue').innerHTML+='<br><a class="btn" target="_blank" rel="noopener" href="'+esc(V.map)+'">'+L.maps+'</a>';
   const sn=pick(D.groom.surname);
-  $('#fB').textContent=(g+' & '+b);
+  $('#fB').innerHTML='<span class="l"></span><i>&amp;</i><span class="r"></span>';$('#fB .l').textContent=g;$('#fB .r').textContent=b;
   const w=D.whatsapp;const r=$('#rsvp');
   if(w){r.style.display='inline-block';r.href='https://wa.me/'+w+'?text='+encodeURIComponent((lang==='hi'?'नमस्ते! हम विवाह में सम्मिलित होंगे - ':'Namaste! We will attend the wedding of ')+g+' & '+b)}else r.style.display='none';
   if($('#inner').classList.contains('show'))$$('#inner .rv').forEach(x=>x.classList.add('in'));
@@ -372,19 +375,21 @@ setVh();addEventListener('resize',setVh);
 
 /* open: zoom into the doorway, the doors swing open onto golden light, the invitation appears */
 let seq=[],busy=false;
-function toInner(){$('#inner').classList.add('show');$('#inner').scrollTop=0;reveal()}
-function finish(){seq.forEach(clearTimeout);seq=[];toInner();$('#flash').classList.remove('on');busy=false}
+function toInner(){$('#inner').classList.add('show');$('#inner').scrollTop=0;reveal(.45)}
+function finish(){}
 function openCover(){
   const c=$('#cover');if(c.classList.contains('open'))return;
   c.classList.add('open');busy=true;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){toInner();busy=false;return}
-  seq=[setTimeout(()=>$('#flash').classList.add('on'),700),
-       setTimeout(()=>{toInner();$('#flash').classList.remove('on');busy=false},1500)];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){toInner();c.classList.add('gone');busy=false;return}
+  setTimeout(toInner,20);
+  const done=()=>{c.classList.add('gone');busy=false};$('#inner').addEventListener('animationend',done,{once:true});seq=[setTimeout(done,2400)];
 }
 $('#open').onclick=openCover;
-document.addEventListener('click',e=>{if(busy&&!e.target.closest('#open')&&!$('#inner').classList.contains('show'))finish()});
-$('#back').onclick=()=>{seq.forEach(clearTimeout);busy=false;$('#flash').classList.remove('on');$('#inner').classList.remove('show');$('#cover').classList.remove('open');$$('.rv').forEach(e=>e.classList.remove('in'))};
-function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:$('#inner'),threshold:.12});$$('#inner .rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.1+'s';io.observe(e)})}
+$('#cover').addEventListener('click',e=>{if(e.target.closest('#lang'))return;if(!$('#cover').classList.contains('open')){e.stopPropagation();openCover()}});
+$('#back').onclick=()=>{seq.forEach(clearTimeout);busy=false;$('#inner').classList.remove('show');$('#cover').classList.remove('gone','open');$$('.rv').forEach(e=>e.classList.remove('in'))};
+function reveal(base){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:$('#inner'),threshold:.12});$$('#inner .rv').forEach((e,i)=>{e.style.transitionDelay=(base||0)+(i%3)*.1+'s';io.observe(e)});if(base)setTimeout(()=>$$('#inner .rv').forEach((e,i)=>e.style.transitionDelay=(i%3)*.1+'s'),3200)}
+/* warm up the big pictures so the transition never stutters */
+addEventListener('load',()=>{const w=()=>['images/palace.jpg','images/ghat.jpg','images/monogram.png'].concat(((window.DETAILS||{}).events||[]).map(e=>e.img).filter(Boolean)).forEach(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{})});setTimeout(w,300)});
 
 /* gentle petals */
 (function(){const cv=$('#petals'),cx=cv.getContext('2d');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
