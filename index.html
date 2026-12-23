@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +56,7 @@ body{font-family:'Cinzel',serif;color:#7d1230}
 #open:hover img{transform:scale(1.05)}
 @keyframes ring{0%{transform:scale(.8);opacity:.95}100%{transform:scale(1.6);opacity:0}}
 .sloka{left:50%;top:81.4%;translate:-50% 0;white-space:nowrap;text-align:center;font-family:'Tiro Devanagari Hindi',serif;font-size:2.9cqw;line-height:1.6;color:#6e1230;padding:1.8cqw 5cqw;border-radius:4cqw;background:radial-gradient(ellipse at center,rgba(255,246,236,.9),rgba(255,246,236,.78));border:1px solid rgba(184,134,47,.45);box-shadow:0 4px 14px rgba(125,18,48,.15)}
-#cover{cursor:pointer}
+#cover{cursor:pointer;position:fixed;inset:0;overflow:hidden}
 .hint{left:50%;top:90.6%;translate:-50% 0;white-space:nowrap;text-align:center;font-size:3cqw;letter-spacing:.3em;padding:2.2cqw 5cqw 2.2cqw 5.3cqw;border-radius:99px;background:rgba(255,246,236,.82);border:1px solid rgba(184,134,47,.6);color:var(--maroon);font-weight:500;animation:bob 2.4s ease-in-out infinite;box-shadow:0 4px 14px rgba(125,18,48,.18)}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .cover.open .hint,.cover.open .sloka,.cover.open #open{transition:opacity .3s ease;opacity:0}
@@ -203,8 +203,7 @@ html[lang=hi] .names{font-family:'Tiro Devanagari Hindi',serif;font-size:8.6cqw}
 @media(prefers-reduced-motion:reduce){.stage{transition:opacity .6s}.cover.open .stage{transform:none}.hint,#open::after,.glow,.ganesha,.rays{animation:none}}
 </style>
 <script src="details.js"></script>
-</head>
-<body>
+<script src="sway.js"></script>
 <div id="pwgate" style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff1de,#ffd9c9 55%,#e9d3f0);font-family:Georgia,serif;color:#6f0f2b;text-align:center;padding:24px">
 <form id="pwform" style="max-width:320px;width:100%"><div style="font-size:42px">&#x1F64F;</div>
 <h2 style="margin:6px 0 4px;font-weight:400;font-size:26px">Wedding Invitation</h2>
@@ -219,6 +218,8 @@ try{if(sessionStorage.getItem(K)==='1'){ok();return}}catch(e){}
 document.getElementById('pwform').onsubmit=function(e){e.preventDefault();var v=document.getElementById('pwin').value.trim();
  function bad(){document.getElementById('pwerr').textContent='Wrong password / गलत पासवर्ड'}
  if(window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(b){var h=Array.from(new Uint8Array(b)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('');h===H?ok():bad()})}else{v==='123'?ok():bad()}};})();</script>
+</head>
+<body>
 <div class="bgblur"></div>
 <div class="cover" id="cover">
   <div class="stage" id="stage">
@@ -374,13 +375,14 @@ function setVh(){document.documentElement.style.setProperty('--vh',innerHeight/1
 setVh();addEventListener('resize',setVh);
 
 /* open: zoom into the doorway, the doors swing open onto golden light, the invitation appears */
-let seq=[],busy=false;
+let seq=[],busy=false,swayed=false;
 function toInner(){$('#inner').classList.add('show');$('#inner').scrollTop=0;reveal(.45)}
 function finish(){}
 function openCover(){
   const c=$('#cover');if(c.classList.contains('open'))return;
   c.classList.add('open');busy=true;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){toInner();c.classList.add('gone');busy=false;return}
+  if(window.Sway&&!swayed){swayed=true;Sway.play(toInner,()=>{c.classList.add('gone');busy=false});return}
   setTimeout(toInner,20);
   const done=()=>{c.classList.add('gone');busy=false};$('#inner').addEventListener('animationend',done,{once:true});seq=[setTimeout(done,2400)];
 }
