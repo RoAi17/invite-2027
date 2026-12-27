@@ -31,7 +31,7 @@
 
   const G = '<svg viewBox="0 0 64 64" fill="none" stroke="#a87829" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
   const ICONS = {
-    kalash: G + '<path d="M24 29h16l3 4c4 9 0 18-7 22H28c-7-4-11-13-7-22z" fill="#f6e2b4"/><path d="M26 29v-4h12v4M22 39h20M23 44h18"/><circle cx="32" cy="19" r="6" fill="#efd39a"/><path d="M27 22c-7 0-12-3-14-8 7-1 12 2 14 8zM37 22c7 0 12-3 14-8-7-1-12 2-14 8z" fill="#cfd9b0"/></svg>',
+    kalash: G + '<path d="M24 29h16l3 4c4 9 0 18-7 22H28c-7-4-11-13-7-22z" fill="#f6e2b4"/><path d="M26 29v-4h12v4M22 39h20M23 44h18"/><circle cx="32" cy="19" r="6" fill="#efd39a"/><path d="M27 22c-7 0-12-3-14-8 7-1 12 2 14 8zM37 22c7 0 12-3 14-8-7-1-12 2-14 8z" fill="#f4c6bc"/></svg>',
     haldi: G + '<path d="M10 34h44c0 12-10 20-22 20S10 46 10 34z" fill="#f6e2b4"/><ellipse cx="32" cy="34" rx="22" ry="5" fill="#edbb45"/><path d="M20 32c2-9 8-13 12-13s10 4 12 13" fill="#f3cc62"/><path d="M38 20l12-11M24 56h16"/><circle cx="13" cy="54" r="4" fill="#f0a63a"/><circle cx="51" cy="54" r="4" fill="#f0a63a"/></svg>',
     rings: G + '<circle cx="24" cy="39" r="15" stroke-width="3"/><circle cx="40" cy="39" r="15" stroke-width="3"/><path d="M36 17l4-7h8l4 7-8 7z" fill="#f6e2b4"/><path d="M36 17h16M28 12l-3-4M58 26l4-1"/></svg>',
     diya: G + '<path d="M9 40c6 15 40 15 46 0z" fill="#f6e2b4"/><ellipse cx="32" cy="40" rx="23" ry="5"/><path d="M32 33c-9-7-4-14 0-23 4 9 9 16 0 23z" fill="#f0b23f"/><path d="M20 55h24M14 26l5 4M50 26l-5 4"/></svg>'
@@ -158,9 +158,9 @@
 
   /* ---------- doors ---------- */
   function fit() {
-    const w = innerWidth, h = innerHeight;
-    // tall screens show the whole doorway; wide screens are filled edge to edge
-    const sw = w / h < 1 ? Math.min(w * 1344 / 555, h * 1.25) : Math.max(w, h * 1344 / 756);
+    const w = innerWidth, h = innerHeight, r = 941 / 1672;
+    // phones: fill the screen, trimming at most 9% each side; wide screens: full height, soft fill beside it
+    const sw = w / h < r ? Math.min(h * r, w * 1.22) : h * r;
     $('#cover').style.setProperty('--sw', sw + 'px');
   }
   fit();
