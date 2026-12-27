@@ -219,3 +219,6 @@ footer .script{color:#8a5d17}
 .gold .ev.main{background:linear-gradient(170deg,#fff0ec,#f7d2c8)}
 .hero .envelope{box-shadow:0 0 0 7px #fbeed4,0 0 0 9px #cf9f43,0 22px 40px rgba(120,80,20,.3)}
 .rsvp .fl{box-shadow:0 0 24px rgba(120,80,20,.25)}
+/* keep the heading clear of the carved top border */
+.cv-top{top:4%;height:8.2%}
+.cv-small{font-size:2.5cqw}.cv-names{font-size:8cqw;line-height:1.1}.cv-date{font-size:3cqw}
