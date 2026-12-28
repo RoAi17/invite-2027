@@ -293,7 +293,8 @@ body{overflow-x:visible}
 @media(max-width:899px){.card{padding-top:34px}}
 .card .request{text-wrap:balance}
 
-/* ===== index_1: the door's carving behind every page, the Ganesh page's flowers on every page ===== */
+/* ===== index_1: the gate's carving behind the inner pages, the front page's flowers in their corners.
+   Nothing here changes any page's height. ===== */
 .card,.band,.band.blush,.band.blush:nth-of-type(odd),.band.gold,.band.gold:nth-of-type(odd),.band:nth-of-type(odd),.venue,.scene,footer{
   background:radial-gradient(ellipse 85% 70% at 50% 50%,var(--v1,rgba(255,247,229,.95)) 45%,var(--v2,rgba(255,240,210,.5)) 100%),url(images/pattern.webp) 0 0/210px!important}
 .blush{--v1:rgba(255,238,232,.95);--v2:rgba(249,208,200,.6)}
@@ -303,17 +304,17 @@ body{overflow-x:visible}
 footer{--v1:rgba(250,232,196,.93);--v2:rgba(234,208,160,.6)}
 
 .band::after,.scene::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:url(images/garland-l.webp) left 30px/var(--gw) auto no-repeat,url(images/garland-r.webp) right 30px/var(--gw) auto no-repeat,
-             url(images/bouquet-l.webp) left bottom/var(--bw) auto no-repeat,url(images/bouquet-r.webp) right bottom/var(--bw) auto no-repeat}
-.band,.scene{--gw:clamp(70px,17vw,210px);--bw:clamp(74px,19vw,240px)}
-.scene::after{background-position:left top,right top,left bottom,right bottom}
-.band>*,.scene>.medal,.scene>.words{position:relative;z-index:1}
-.band>.fl,.venue .pavilion{display:none}
-.rsvp{padding-bottom:84px}
-/* room for the flowers, so they never sit behind the words */
-.band{padding-top:max(84px,calc(var(--gw) * 1.6));padding-bottom:calc(var(--bw) * 1.75)}
-.scene-head{padding-bottom:calc(var(--bw) * 1.5)}
-@media(min-width:900px){.band{padding-left:calc(var(--gw) + 16px);padding-right:calc(var(--gw) + 16px);padding-top:84px;padding-bottom:64px}}
-@media(max-width:600px){.scene{--gw:17vw;--bw:18vw}}
-/* pages that open with wide text start below the hanging garlands (they are 2.4x as tall as wide) */
-@media(max-width:899px){.band.rsvp,.band.scene-head{padding-top:calc(var(--gw) * 2.4 + 40px)}}
+  background:url(images/corner-tl.webp) left var(--top)/var(--cw) auto no-repeat,url(images/corner-tr.webp) right var(--top)/var(--cw) auto no-repeat,
+             url(images/corner.webp) left bottom/var(--cw) auto no-repeat,url(images/corner-r.webp) right bottom/var(--cw) auto no-repeat}
+.band{--top:30px;--cw:clamp(66px,18vw,180px)}
+.scene{--top:0px;--cw:clamp(62px,16vw,180px)}
+.venue::after{background-image:url(images/corner-tl.webp),url(images/corner-tr.webp),url(images/corner.webp),none}  /* the pavilion keeps its corner */
+.band>*:not(.fl):not(.pavilion),.scene>.medal,.scene>.words{position:relative;z-index:1}
+.band>.fl{display:none}
+/* its heading is nearly as wide as the phone, so the top flowers there are smaller */
+@media(max-width:600px){.band.rsvp::after{background-size:11vw auto,11vw auto,var(--cw) auto,var(--cw) auto}}
+
+/* where words cross the flowers, a soft ivory wash fades the flowers so the words read clearly */
+.story>div,.hero-txt,.band.rsvp>h2,.band.rsvp>p,.venue>h2,.venue>#venueBox,.scene-head>h2,.scene-head>p{
+  background-color:rgba(255,248,232,.82);box-shadow:0 0 22px 18px rgba(255,248,232,.82);border-radius:30px}
+.band.rsvp>h2,.band.rsvp>p,.venue>h2,.scene-head>h2,.scene-head>p{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
