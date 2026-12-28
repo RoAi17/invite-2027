@@ -277,3 +277,18 @@ body{overflow-x:visible}
   .words{padding:10px 14px 12px}
   .words h3{font-size:clamp(30px,9vw,44px);line-height:1.2}
 }
+
+/* phones: the corner flowers get their own space below the date, never behind the words */
+@media(max-width:600px){
+  .card{padding-bottom:calc(44vw + 8px)}
+  .card .fl.bl,.card .fl.br{width:23vw}   /* about 43vw tall, so the padding above clears them */
+  .card .request{text-wrap:balance}
+  .card .couple + .request{margin-top:12px}
+  .card .rule{margin:22px auto 18px}
+}
+
+/* the Ganesh invocation stands on its own, then the family's invitation begins */
+.shloka{color:#9a4a16;margin-bottom:0}
+.card .rule.invoke-end{margin:16px auto 18px}
+@media(max-width:899px){.card{padding-top:34px}}
+.card .request{text-wrap:balance}
