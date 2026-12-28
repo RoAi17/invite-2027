@@ -222,3 +222,58 @@ footer .script{color:#8a5d17}
 /* keep the heading clear of the carved top border */
 .cv-top{top:4%;height:8.2%}
 .cv-small{font-size:2.5cqw}.cv-names{font-size:8cqw;line-height:1.1}.cv-date{font-size:3cqw}
+
+/* ===== scene by scene ===== */
+.scene-head{padding-bottom:36px}
+.scene{position:relative;height:calc(100svh - 80px);min-height:560px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px;border-bottom:3px solid #cf9f43}
+.scene .bg{position:absolute;inset:-30px;background:center/cover;filter:blur(20px);opacity:0}
+.scene .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 7s cubic-bezier(.2,.6,.2,1),opacity 1.4s;opacity:0}
+.scene.haspic.seen .pic{transform:scale(1);opacity:1}
+.scene.haspic .bg{opacity:1}
+.scene.haspic{justify-content:flex-end;padding-bottom:5svh}
+.scene.haspic .medal{display:none}
+.medal{position:relative;width:min(78vw,40svh,360px);aspect-ratio:4/5;border-radius:200px 200px 18px 18px;overflow:hidden;display:grid;place-items:center;background:#fff6e4;border:3px solid #cf9f43;box-shadow:0 0 0 7px rgba(255,250,238,.85),0 0 0 9px #cf9f43,0 24px 44px rgba(120,80,20,.3);opacity:0;transform:translateY(40px) scale(.94);transition:opacity 1.2s,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.medal img{width:100%;height:100%;object-fit:cover}
+.medal svg{width:58%;height:auto}
+.words{position:relative;width:min(100%,430px);padding:14px 18px 16px;border-radius:22px;background:rgba(255,249,236,.92);border:1.5px solid #cf9f43;box-shadow:0 12px 30px rgba(90,55,10,.25);opacity:0;transform:translateY(34px);transition:opacity 1s .45s,transform 1.2s .45s cubic-bezier(.2,.7,.2,1)}
+.words h3{font-size:clamp(34px,10vw,52px);line-height:1.25;color:#8a5d17}
+.words .day{font-weight:700;letter-spacing:.04em}
+.scene.seen .medal,.scene.seen .words{opacity:1;transform:none}
+.s-arrival{background:radial-gradient(ellipse at 50% 30%,#fffaf0,#fbe6c4 60%,#efd09a)}
+.s-griha{background:radial-gradient(ellipse at 50% 30%,#fffaf0,#f8e3c0 60%,#e6c488)}
+.s-haldi{background:radial-gradient(ellipse at 50% 30%,#fffbe8,#fde49a 60%,#f2c34f)}
+.s-wedding{background:radial-gradient(ellipse at 50% 30%,#fff4ef,#f7cfc6 60%,#e3a196)}
+.s-bahubhoj{background:radial-gradient(ellipse at 50% 30%,#fff8ef,#fbdcc0 60%,#efbe94)}
+@media(max-width:900px){.scene{height:calc(100svh - 92px)}}
+@media(min-aspect-ratio:1/1){.scene .pic{object-fit:contain}}
+@media(prefers-reduced-motion:reduce){.scene .pic,.medal,.words{transition:none;transform:none}}
+/* the menu stays at the top: body must not become its own scroll box */
+body{overflow-x:visible}
+.scene{scroll-margin-top:var(--nav,80px)}
+@media(max-width:900px){.scene{--nav:92px}}
+/* the arrival screen appears only once it has its picture */
+.s-arrival:not(.haspic){display:none}
+/* wax seal */
+#seal{width:25cqw;background:none;box-shadow:none;border-radius:50%;padding:0}
+#seal img{width:100%;filter:drop-shadow(0 6px 7px rgba(70,25,10,.5));animation:beat 2.2s ease-in-out infinite}
+#seal::after{inset:-4px;border-width:3px;border-color:#fff3c4;box-shadow:0 0 18px 4px rgba(255,224,130,.85)}
+@keyframes beat{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){#seal img{animation:none}}
+
+/* family invitation on the card */
+.host{font-size:1.25em;font-weight:700;color:#8a5d17}
+.couple b{font-weight:inherit}
+.couple small{font-size:.34em;font-family:inherit}
+/* cover: only the names at the top, so they have room; the rest sits below the doors */
+.cv-top{top:3.6%;height:8.8%}
+.cv-names{font-size:10cqw;line-height:1.2}
+.cv-foot{position:absolute;left:50%;bottom:8.6%;translate:-50% 0;white-space:nowrap;text-align:center;pointer-events:none;transition:opacity .4s;background:rgba(255,249,236,.94);border:1.5px solid #cf9f43;border-radius:18px;padding:1.6cqw 5cqw;color:#6f4a12}
+.cv-foot .cv-small{font-size:2.7cqw}.cv-foot .cv-date{font-size:4cqw}
+#cover.open .cv-foot{opacity:0}
+/* phones: each event fits on one screen, small handsets too */
+@media(max-width:600px){
+  .scene{height:calc(100svh - 92px);min-height:480px;gap:12px;padding:12px 14px}
+  .medal{width:min(74vw,33svh,320px)}
+  .words{padding:10px 14px 12px}
+  .words h3{font-size:clamp(30px,9vw,44px);line-height:1.2}
+}

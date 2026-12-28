@@ -6,26 +6,26 @@
 
   const T = {
     en: {
-      invite: 'WEDDING INVITATION', tap: 'Tap the seal to open', nHome: 'Home', nStory: 'Our Story', nEvents: 'Events',
-      nGallery: 'Gallery', nVenue: 'Venue', nRsvp: 'RSVP', music: 'Music', together: 'Together with their families',
-      request: 'Request the honour of your presence and blessings as we celebrate the joyous union of our children. Join us for a celebration filled with love, laughter and timeless moments as we begin this sacred journey.',
+      invite: 'WEDDING INVITATION', tap: 'Tap the seal to open', nHome: 'Home', nStory: 'Blessings', hStory: 'A Blessed Union', nEvents: 'Events',
+      nGallery: 'Gallery', nVenue: 'Venue', nRsvp: 'Join Us', music: 'Music', together: 'With the blessings of Lord Ganesha and our elders,', host: 'cordially invite you and your family to the auspicious wedding of', amp: '&', pre1: '', pre2: '',
+      request: 'Your presence and blessings will make our joy complete.',
       save: 'SAVE THE DATE', pleasure: 'Request the pleasure of your company as we celebrate our union', days: 'Days', hours: 'Hours', mins: 'Minutes', secs: 'Seconds',
       calendar: 'Add to Calendar', families: 'Our Families', groom: 'THE GROOM', bride: 'THE BRIDE', son: 'Beloved son of', daughter: 'Beloved daughter of',
-      together2: 'And now, together for always!', wevents: 'Wedding Events', ogallery: 'Our Gallery', kindly: 'Kindly RSVP',
-      letus: 'Let us know if you can join us in our celebration!', wa: 'Confirm via WhatsApp', share: 'Share Invitation', withlove: 'With love,',
+      together2: 'And now, together for always!', wevents: 'Wedding Events', ogallery: 'Our Gallery', kindly: 'Awaiting Your Presence',
+      letus: 'Your presence and blessings are the most precious gift we could ask for.', wa: 'Confirm via WhatsApp', share: 'Share Invitation', withlove: 'With warm regards,',
       tba: 'Time to be announced', ptba: 'Venue to be announced', vsoon: 'Venue details will be shared very soon.', directions: 'Get Directions',
-      parents: 'Names to be added', copied: 'Link copied ✓', button: 'हिन्दी'
+      parents: 'Names to be added', scroll: 'Scroll to walk through our celebrations', walk: 'Walk With Us', walk2: 'Four celebrations, one beautiful beginning', copied: 'Link copied ✓', button: 'हिन्दी'
     },
     hi: {
-      invite: 'शुभ विवाह निमंत्रण', tap: 'खोलने के लिए मुहर को स्पर्श करें', nHome: 'मुख्य', nStory: 'हमारी कहानी', nEvents: 'कार्यक्रम',
-      nGallery: 'चित्र', nVenue: 'स्थल', nRsvp: 'उत्तर दें', music: 'संगीत', together: 'दोनों परिवारों की ओर से',
-      request: 'हमारे बच्चों के मंगल परिणय के इस शुभ अवसर पर आपकी गरिमामयी उपस्थिति और आशीर्वाद सादर प्रार्थनीय है। प्रेम, हँसी और अविस्मरणीय पलों से भरे इस उत्सव में अवश्य पधारें।',
+      invite: 'शुभ विवाह निमंत्रण', tap: 'खोलने के लिए मुहर को स्पर्श करें', nHome: 'मुख्य', nStory: 'आशीर्वाद', hStory: 'शुभ बंधन', nEvents: 'कार्यक्रम',
+      nGallery: 'चित्र', nVenue: 'स्थल', nRsvp: 'पधारें', music: 'संगीत', together: 'भगवान श्री गणेश की कृपा एवं बड़ों के आशीर्वाद से', host: 'आपको सपरिवार', amp: 'संग', pre1: 'चि. ', pre2: 'आयु. ',
+      request: 'के शुभ विवाह में सादर आमंत्रित करता है। आपकी उपस्थिति और आशीर्वाद से हमारी खुशियाँ पूर्ण होंगी।',
       save: 'यह तिथि याद रखें', pleasure: 'हमारे मिलन के उत्सव में आप सादर आमंत्रित हैं', days: 'दिन', hours: 'घंटे', mins: 'मिनट', secs: 'सेकंड',
       calendar: 'कैलेंडर में जोड़ें', families: 'हमारे परिवार', groom: 'वर', bride: 'वधू', son: 'प्रिय सुपुत्र', daughter: 'प्रिय सुपुत्री',
-      together2: 'और अब, सदा के लिए साथ!', wevents: 'विवाह कार्यक्रम', ogallery: 'चित्र दीर्घा', kindly: 'कृपया सूचित करें',
-      letus: 'बताइए, क्या आप हमारे उत्सव में सम्मिलित होंगे?', wa: 'व्हाट्सऐप से बताएँ', share: 'निमंत्रण साझा करें', withlove: 'स्नेह सहित,',
+      together2: 'और अब, सदा के लिए साथ!', wevents: 'विवाह कार्यक्रम', ogallery: 'चित्र दीर्घा', kindly: 'आपकी प्रतीक्षा में',
+      letus: 'आपकी उपस्थिति और आशीर्वाद ही हमारे लिए सबसे अनमोल उपहार है।', wa: 'व्हाट्सऐप से बताएँ', share: 'निमंत्रण साझा करें', withlove: 'विनीत:',
       tba: 'समय शीघ्र सूचित होगा', ptba: 'स्थान शीघ्र सूचित होगा', vsoon: 'विवाह स्थल की जानकारी शीघ्र साझा की जाएगी।', directions: 'रास्ता देखें',
-      parents: 'नाम शीघ्र जोड़े जाएँगे', copied: 'लिंक कॉपी हो गया ✓', button: 'English'
+      parents: 'नाम शीघ्र जोड़े जाएँगे', scroll: 'नीचे चलें और हमारे उत्सव देखें', walk: 'हमारे साथ चलिए', walk2: 'चार उत्सव, एक सुंदर शुरुआत', copied: 'लिंक कॉपी हो गया ✓', button: 'English'
     }
   };
 
@@ -49,6 +49,7 @@
     document.documentElement.lang = lang;
     const t = T[lang], [a, b] = names();
     $$('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+    $$('[data-family]').forEach(e => { e.textContent = pick(D.family); });
     $$('[data-names]').forEach(e => { e.textContent = a + ' & ' + b; });
     $$('[data-date]').forEach(e => { e.textContent = fmtDate(day(D.weddingDate), { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(); });
     $('#first').textContent = a;
@@ -60,16 +61,7 @@
     }
     $('#storyTxt').textContent = pick(D.story);
 
-    $('#eventList').replaceChildren(...D.events.map(ev => {
-      const card = el('article', 'ev rv in' + (ev.main ? ' main' : ''));
-      card.innerHTML = ICONS[ev.icon] || ICONS.diya;
-      card.append(el('h3', '', pick(ev.name)),
-        el('p', 'when', fmtDate(day(ev.date), { day: 'numeric', month: 'short', year: 'numeric' })),
-        el('p', '', fmtDate(day(ev.date), { weekday: 'long' })),
-        el('p', '', fmtTime(ev.time) || t.tba),
-        el('p', '', pick(ev.place) || t.ptba));
-      return card;
-    }));
+    scenes(t);
 
     const V = D.venue, box = $('#venueBox'), vn = pick(V.name), va = pick(V.address);
     box.replaceChildren();
@@ -83,11 +75,40 @@
       box.append(f);
     }
 
-    const wa = $('#wa');
-    wa.hidden = !D.whatsapp;
-    if (D.whatsapp) wa.href = 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent((lang === 'hi' ? 'नमस्ते! हम इस विवाह में आएँगे: ' : 'Namaste! We will attend the wedding of ') + a + ' & ' + b);
     document.title = a + ' & ' + b + (lang === 'hi' ? ' | विवाह निमंत्रण' : ' | Wedding Invitation');
     tick();
+  }
+
+  /* ---------- one full screen for each moment ---------- */
+  const SCENE = { kalash: ['griha', 'images/ev-griha.jpg'], haldi: ['haldi', 'images/ev-haldi.jpg'],
+    rings: ['wedding', 'images/ev-wedding.jpg'], diya: ['bahubhoj', 'images/ev-bahubhoj.jpg'] };
+  const watch = new IntersectionObserver(list => list.forEach(x => x.target.classList.toggle('seen', x.isIntersecting)), { threshold: .25 });
+
+  function scene(key, standIn, icon, lines) {
+    const s = el('article', 'scene s-' + key);
+    const blur = el('div', 'bg'), pic = el('img', 'pic'), medal = el('div', 'medal'), words = el('div', 'words');
+    pic.alt = '';
+    pic.onload = () => { s.classList.add('haspic'); blur.style.backgroundImage = 'url(' + pic.src + ')'; };
+    pic.onerror = () => pic.remove();
+    pic.src = 'images/scene-' + key + '.jpg';
+    if (standIn) { const i = el('img'); i.onerror = () => { medal.innerHTML = icon; }; i.src = standIn; i.alt = ''; medal.append(i); }
+    else medal.innerHTML = icon;
+    words.append(...lines.map(([tag, cls, text]) => el(tag, cls, text)));
+    s.append(blur, pic, medal, words);
+    watch.observe(s);
+    return s;
+  }
+
+  function scenes(t) {
+    const list = D.events.map(ev => {
+      const [key, standIn] = SCENE[ev.icon] || SCENE.diya;
+      return scene(key, standIn, ICONS[ev.icon] || ICONS.diya, [
+        ['p', 'day', fmtDate(day(ev.date), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })],
+        ['h3', 'script', pick(ev.name)],
+        ['p', '', fmtTime(ev.time) || t.tba],
+        ['p', '', pick(ev.place) || t.ptba]]);
+    });
+    $('#eventList').replaceChildren(...list);
   }
 
   function tick() {
@@ -123,27 +144,11 @@
     setTimeout(() => URL.revokeObjectURL(link.href), 2000);
   }
 
-  /* ---------- gallery: your photos if present, otherwise the sample pictures ---------- */
-  function gallery() {
-    for (let i = 1; i <= 5; i++) {
-      const btn = el('button'), img = el('img');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', 'Picture ' + i);
-      img.alt = '';
-      img.onerror = () => { img.onerror = null; img.src = 'images/sample-' + i + '.webp'; };
-      img.src = 'images/gallery-' + i + '.jpg';
-      btn.onclick = () => {
-        const z = el('button'); z.id = 'zoom'; z.type = 'button'; z.setAttribute('aria-label', 'Close picture');
-        const big = el('img'); big.src = img.src; big.alt = '';
-        z.append(big); z.onclick = () => z.remove();
-        document.body.append(z); z.focus();
-      };
-      btn.append(img);
-      $('#shots').append(btn);
-    }
+  /* ---------- the couple picture beside the blessing ---------- */
+  function couplePicture() {
     const photo = $('#couplePhoto');
     photo.onload = () => { photo.hidden = false; $('.photo .ph').hidden = true; };
-    photo.src = 'images/couple.jpg';
+    photo.src = D.photo || 'images/couple.jpg';
   }
 
   /* ---------- optional music: put images/music.mp3 in place and the button appears ---------- */
@@ -219,6 +224,6 @@
     })();
   }
 
-  gallery();
+  couplePicture();
   render();
 })();

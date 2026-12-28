@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=16">
 <meta name="robots" content="noindex,nofollow">
 <style>
 #lock{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:radial-gradient(ellipse at 50% 40%,#fffcf4,#f3e2c4)}
@@ -34,11 +34,13 @@
     <div class="leaf l"></div>
     <div class="leaf r"></div>
     <div class="cv-top">
-      <p class="cv-small" data-t="invite">WEDDING INVITATION</p>
       <p class="cv-names script" data-names></p>
+    </div>
+    <button id="seal" type="button" aria-label="Open the invitation"><img src="images/seal-wax.webp" alt=""></button>
+    <div class="cv-foot">
+      <p class="cv-small" data-t="invite">WEDDING INVITATION</p>
       <p class="cv-date" data-date></p>
     </div>
-    <button id="seal" type="button" aria-label="Open the invitation"><img src="images/monogram-light.png" alt=""></button>
     <p class="cv-hint" data-t="tap">Tap the seal to open</p>
   </div>
 </div>
@@ -47,11 +49,10 @@
   <a class="brand" href="#home"><img src="images/monogram-gold.png" alt=""><span class="script" data-names></span></a>
   <div class="links">
     <a href="#home" data-t="nHome">Home</a>
-    <a href="#story" data-t="nStory">Our Story</a>
+    <a href="#story" data-t="nStory">Blessings</a>
     <a href="#events" data-t="nEvents">Events</a>
-    <a href="#gallery" data-t="nGallery">Gallery</a>
     <a href="#venue" data-t="nVenue">Venue</a>
-    <a href="#rsvp" data-t="nRsvp">RSVP</a>
+    <a href="#rsvp" data-t="nRsvp">Join Us</a>
   </div>
   <div class="tools">
     <button id="music" type="button" hidden aria-pressed="false">♫ <span data-t="music">Music</span></button>
@@ -70,8 +71,10 @@
       <p class="shri rv">॥ श्री गणेशाय नमः ॥</p>
       <img class="ganesha rv" src="images/ganesha.webp" alt="Lord Ganesha">
       <p class="shloka rv">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
-      <p class="together rv" data-t="together">Together with their families</p>
-      <h1 class="couple script rv"><span id="first"></span><i>&amp;</i><span id="second"></span></h1>
+      <p class="together rv" data-t="together">With the blessings of Lord Ganesha and our elders,</p>
+      <p class="host rv" data-family></p>
+      <p class="request rv" data-t="host">cordially invite you and your family to the auspicious wedding of</p>
+      <h1 class="couple script rv"><span><small data-t="pre1"></small><b id="first"></b></span><i data-t="amp">&amp;</i><span><small data-t="pre2"></small><b id="second"></b></span></h1>
       <p class="request rv" data-t="request"></p>
       <div class="rule rv"></div>
       <p class="bigdate rv" data-date></p>
@@ -100,7 +103,6 @@
   <!-- 3. families -->
   <section class="band blush">
     <img class="crown rv" src="images/crown.webp" alt="">
-    <h2 class="title script rv" data-t="families">Our Families</h2>
     <div class="pair">
       <article class="arch rv">
         <p class="eyebrow" data-t="groom">THE GROOM</p>
@@ -121,7 +123,7 @@
   <section id="story" class="band story">
     <figure class="photo rv"><img id="couplePhoto" alt="" hidden><img class="ph" src="images/monogram-gold.png" alt=""></figure>
     <div>
-      <h2 class="title script rv" data-t="nStory">Our Story</h2>
+      <h2 class="title script rv" data-t="hStory">A Blessed Union</h2>
       <div class="rule rv"></div>
       <p class="rv" id="storyTxt"></p>
       <p class="script cursive rv" data-t="together2">And now, together for always!</p>
@@ -129,17 +131,13 @@
   </section>
 
   <!-- 5. events -->
-  <section id="events" class="band gold">
-    <h2 class="title script rv" data-t="wevents">Wedding Events</h2>
-    <div class="rule rv"></div>
-    <div id="eventList" class="events"></div>
-  </section>
-
-  <!-- 6. gallery -->
-  <section id="gallery" class="band blush">
-    <h2 class="title script rv" data-t="ogallery">Our Gallery</h2>
-    <div class="rule rv"></div>
-    <div id="shots" class="shots"></div>
+  <section id="events" class="scenes">
+    <div class="scene-head band gold">
+      <h2 class="title script rv" data-t="wevents">Wedding Events</h2>
+      <div class="rule rv"></div>
+      <p class="rv" data-t="scroll">Scroll to walk through our celebrations</p>
+    </div>
+    <div id="eventList"></div>
   </section>
 
   <!-- 7. venue -->
@@ -154,10 +152,9 @@
   <section id="rsvp" class="band rsvp gold">
     <img class="fl bl" src="images/bouquet-l.webp" alt="">
     <img class="fl br" src="images/bouquet-r.webp" alt="">
-    <h2 class="title script rv" data-t="kindly">Kindly RSVP</h2>
-    <p class="rv" data-t="letus">Let us know if you can join us in our celebration!</p>
+    <h2 class="title script rv" data-t="kindly">Awaiting Your Presence</h2>
+    <p class="rv" data-t="letus">Your presence and blessings are the most precious gift we could ask for.</p>
     <div class="actions rv">
-      <a class="btn green" id="wa" target="_blank" rel="noopener" hidden data-t="wa">Confirm via WhatsApp</a>
       <button class="btn" type="button" data-ics data-t="calendar">Add to Calendar</button>
       <button class="btn" type="button" id="share" data-t="share">Share Invitation</button>
     </div>
@@ -165,10 +162,10 @@
 </main>
 
 <footer>
-  <p><span data-t="withlove">With love,</span> <span class="script" data-names></span> ♡</p>
+  <p><span data-t="withlove">With warm regards,</span><br><span class="script" data-family></span></p>
 </footer>
 
 <canvas id="petals"></canvas>
-<script src="lock.js"></script>
+<script src="lock.js?v=16"></script>
 </body>
 </html>
