@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-griha="images/ev-griha-home.jpg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="locked">
+
+<!-- the palace doors -->
+<div id="cover">
+  <div class="fill"></div>
+  <div class="stage">
+    <img class="art" src="images/front.webp" alt="">
+    <div class="light"></div>
+    <div class="leaf l"></div>
+    <div class="leaf r"></div>
+    <div class="cv-top">
+      <p class="cv-names script" data-names></p>
+    </div>
+    <button id="seal" type="button" aria-label="Open the invitation"><img src="images/seal-wax.webp" alt=""></button>
+    <div class="cv-foot">
+      <p class="cv-small" data-t="invite">WEDDING INVITATION</p>
+    </div>
+    <p class="cv-hint" data-t="tap">Tap the seal to open</p>
+  </div>
+</div>
+
+<nav id="nav">
+  <a class="brand" href="#home"><img src="images/monogram-gold.png" alt=""><span class="script" data-names></span></a>
+  <div class="links">
+    <a href="#home" data-t="nHome">Home</a>
+    <a href="#story" data-t="nStory">Blessings</a>
+    <a href="#events" data-t="nEvents">Events</a>
+    <a href="#venue" data-t="nVenue">Venue</a>
+    <a href="#rsvp" data-t="nRsvp">Join Us</a>
+  </div>
+  <div class="tools">
+    <button id="music" type="button" hidden aria-pressed="false">♫ <span data-t="music">Music</span></button>
+    <button id="lang" type="button" aria-label="Change language">हिन्दी</button>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. invitation card -->
+  <section id="home" class="card">
+    <img class="fl tl sway" src="images/garland-l.webp" alt="">
+    <img class="fl tr sway" src="images/garland-r.webp" alt="">
+    <img class="fl bl" src="images/bouquet-l.webp" alt="">
+    <img class="fl br" src="images/bouquet-r.webp" alt="">
+    <div class="card-in">
+      <p class="shri rv">॥ श्री गणेशाय नमः ॥</p>
+      <img class="ganesha rv" src="images/ganesha.webp" alt="Lord Ganesha">
+      <p class="shloka rv">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+      <div class="rule rv invoke-end"></div>
+      <p class="together rv" data-t="together">With the blessings of Lord Ganesha and our elders,</p>
+      <p class="host rv" data-family></p>
+      <p class="request rv" data-t="host">cordially invite you and your family to the auspicious wedding of</p>
+      <h1 class="couple script rv"><span><small data-t="pre1"></small><b id="first"></b></span><i data-t="amp">&amp;</i><span><small data-t="pre2"></small><b id="second"></b></span></h1>
+      <p class="request rv" data-t="request"></p>
+    </div>
+  </section>
+
+  <!-- 2. envelope and countdown -->
+  <section class="hero band gold">
+    <img class="envelope rv" src="images/envelope.webp" alt="">
+    <div class="hero-txt">
+      <p class="eyebrow rv" data-t="save">SAVE THE DATE</p>
+      <div class="rule rv"></div>
+      <h2 class="script rv" data-names></h2>
+      <p class="rv" data-t="pleasure"></p>
+      <p class="bigdate rv" data-date></p>
+      <div class="count rv">
+        <div><b id="cdD">0</b><span data-t="days">Days</span></div>
+        <div><b id="cdH">0</b><span data-t="hours">Hours</span></div>
+        <div><b id="cdM">0</b><span data-t="mins">Minutes</span></div>
+        <div><b id="cdS">0</b><span data-t="secs">Seconds</span></div>
+      </div>
+      <button class="btn solid rv" type="button" data-ics data-t="calendar">Add to Calendar</button>
+    </div>
+  </section>
+
+  <!-- 3. families -->
+  <section class="band blush">
+    <img class="crown rv" src="images/crown.webp" alt="">
+    <div class="pair">
+      <article class="arch rv">
+        <p class="eyebrow" data-t="groom">THE GROOM</p>
+        <h3 class="script" id="gFull"></h3>
+        <p class="small" data-t="son">Beloved son of</p>
+        <p class="parents" id="gPar"></p>
+      </article>
+      <article class="arch rv">
+        <p class="eyebrow" data-t="bride">THE BRIDE</p>
+        <h3 class="script" id="bFull"></h3>
+        <p class="small" data-t="daughter">Beloved daughter of</p>
+        <p class="parents" id="bPar"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. story -->
+  <section id="story" class="band story">
+    <figure class="photo rv"><img id="couplePhoto" alt="" hidden><img class="ph" src="images/monogram-gold.png" alt=""></figure>
+    <div>
+      <h2 class="title script rv" data-t="hStory">A Blessed Union</h2>
+      <div class="rule rv"></div>
+      <p class="rv" id="storyTxt"></p>
+      <p class="script cursive rv" data-t="together2">And now, together for always!</p>
+    </div>
+  </section>
+
+  <!-- 5. events -->
+  <section id="events" class="scenes">
+    <div class="scene-head band gold">
+      <h2 class="title script rv" data-t="wevents">Wedding Events</h2>
+      <div class="rule rv"></div>
+      <p class="rv" data-t="scroll">Scroll to walk through our celebrations</p>
+    </div>
+    <div id="eventList"></div>
+  </section>
+
+  <!-- 7. venue -->
+  <section id="venue" class="band venue">
+    <img class="pavilion" src="images/pavilion.webp" alt="">
+    <h2 class="title script rv" data-t="nVenue">Venue</h2>
+    <div class="rule rv"></div>
+    <div id="venueBox" class="rv"></div>
+  </section>
+
+  <!-- 8. rsvp -->
+  <section id="rsvp" class="band rsvp gold">
+    <img class="fl bl" src="images/bouquet-l.webp" alt="">
+    <img class="fl br" src="images/bouquet-r.webp" alt="">
+    <h2 class="title script rv" data-t="kindly">Awaiting Your Presence</h2>
+    <p class="rv" data-t="letus">Your presence and blessings are the most precious gift we could ask for.</p>
+    <div class="actions rv">
+      <button class="btn" type="button" data-ics data-t="calendar">Add to Calendar</button>
+      <button class="btn" type="button" id="share" data-t="share">Share Invitation</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><span data-t="withlove">With warm regards,</span><br><span class="script" data-family></span></p>
+</footer>
+
+<canvas id="petals"></canvas>
+<script src="details.js?v=21"></script>
+<script src="app.js?v=25"></script>
+</body>
+</html>
