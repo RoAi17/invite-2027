@@ -319,7 +319,9 @@ footer{--v1:rgba(250,232,196,.93);--v2:rgba(234,208,160,.6)}
   background-color:rgba(255,248,232,.82);box-shadow:0 0 22px 18px rgba(255,248,232,.82);border-radius:30px}
 .band.rsvp>h2,.band.rsvp>p,.venue>h2,.scene-head>h2,.scene-head>p{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
 
-/* Griha Pravesh shows the family home: the whole picture, uncut, in a gold frame with air around it */
-.s-griha .medal{width:min(calc(100% - 20px),720px,max(280px,(100svh - 380px) * 4 / 3));aspect-ratio:4/3;flex-shrink:0;border-radius:22px}
+/* Griha Pravesh: no frame; the sky and edges of the picture fade into the page */
+.s-griha{padding-left:0;padding-right:0}
+.s-griha .medal{width:min(100%,780px,max(320px,(100svh - 370px) * 1.392));aspect-ratio:1568/1126;flex-shrink:0;border:0;border-radius:0;box-shadow:none;background:none}
 .s-griha .medal img{position:absolute;inset:0}
+.s-griha .words{width:min(calc(100% - 28px),430px)}
 .s-griha .words h3{font-size:clamp(24px,7vw,40px);line-height:1.3;text-wrap:balance}
