@@ -7,7 +7,7 @@
   const T = {
     en: {
       invite: 'WEDDING INVITATION', tap: 'Tap the seal to open', nHome: 'Home', nStory: 'Blessings', hStory: 'A Blessed Union', nEvents: 'Events',
-      nGallery: 'Gallery', nVenue: 'Venue', nRsvp: 'Join Us', music: 'Music', together: 'With the blessings of Lord Ganesha and our elders,', host: 'cordially invite you and your family to the auspicious wedding of', amp: '&', pre1: '', pre2: '',
+      nGallery: 'Gallery', nVenue: 'Venue', wVenue: 'Wedding Venue', nRsvp: 'Join Us', music: 'Music', together: 'With the blessings of Lord Ganesha and our elders,', host: 'cordially invite you and your family to the auspicious wedding of', amp: '&', pre1: '', pre2: '',
       request: 'Your presence and blessings will make our joy complete.',
       save: 'SAVE THE DATE', pleasure: 'Request the pleasure of your company as we celebrate our union', days: 'Days', hours: 'Hours', mins: 'Minutes', secs: 'Seconds',
       calendar: 'Add to Calendar', families: 'Our Families', groom: 'THE GROOM', bride: 'THE BRIDE', son: 'Beloved son of', daughter: 'Beloved daughter of',
@@ -18,7 +18,7 @@
     },
     hi: {
       invite: 'शुभ विवाह निमंत्रण', tap: 'खोलने के लिए मुहर को स्पर्श करें', nHome: 'मुख्य', nStory: 'आशीर्वाद', hStory: 'शुभ बंधन', nEvents: 'कार्यक्रम',
-      nGallery: 'चित्र', nVenue: 'स्थल', nRsvp: 'पधारें', music: 'संगीत', together: 'भगवान श्री गणेश की कृपा एवं बड़ों के आशीर्वाद से', host: 'आपको सपरिवार', amp: 'संग', pre1: 'चि. ', pre2: 'आयु. ',
+      nGallery: 'चित्र', nVenue: 'स्थल', wVenue: 'विवाह स्थल', nRsvp: 'पधारें', music: 'संगीत', together: 'भगवान श्री गणेश की कृपा एवं बड़ों के आशीर्वाद से', host: 'आपको सपरिवार', amp: 'संग', pre1: 'चि. ', pre2: 'आयु. ',
       request: 'के शुभ विवाह में सादर आमंत्रित करता हूँ। आपकी उपस्थिति और आशीर्वाद से हमारी खुशियाँ पूर्ण होंगी।',
       save: 'यह तिथि याद रखें', pleasure: 'हमारे मिलन के उत्सव में आप सादर आमंत्रित हैं', days: 'दिन', hours: 'घंटे', mins: 'मिनट', secs: 'सेकंड',
       calendar: 'कैलेंडर में जोड़ें', families: 'हमारे परिवार', groom: 'वर', bride: 'वधू', son: 'प्रिय सुपुत्र', daughter: 'प्रिय सुपुत्री',
@@ -65,15 +65,13 @@
 
     const V = D.venue, box = $('#venueBox'), vn = pick(V.name), va = pick(V.address);
     box.replaceChildren();
-    if (vn) box.append(el('h3', '', vn));
-    if (va) box.append(el('p', '', va));
+    // the name, the address and the button all open Google Maps
+    const toMap = (node, cls) => { if (!V.map) return node; const l = el('a', cls); l.href = V.map; l.target = '_blank'; l.rel = 'noopener'; l.append(node); return l; };
+    if (vn) box.append(toMap(el('h3', '', vn), 'vlink'));
+    if (va) box.append(toMap(el('p', '', va), 'vlink'));
     if (!vn && !va) box.append(el('p', '', t.vsoon));
     if (V.map) { const l = el('a', 'btn', t.directions); l.href = V.map; l.target = '_blank'; l.rel = 'noopener'; box.append(l); }
-    if (V.map && (va || vn)) {
-      const f = el('iframe'); f.title = t.nVenue; f.loading = 'lazy';
-      f.src = 'https://maps.google.com/maps?output=embed&q=' + encodeURIComponent(vn + ' ' + va);
-      box.append(f);
-    }
+
 
     document.title = a + ' & ' + b + (lang === 'hi' ? ' | विवाह निमंत्रण' : ' | Wedding Invitation');
     tick();
@@ -101,12 +99,18 @@
 
   function scenes(t) {
     const list = D.events.map(ev => {
-      const [key, standIn] = SCENE[ev.icon] || SCENE.diya;
-      return scene(key, standIn, ICONS[ev.icon] || ICONS.diya, [
+      const [key, art] = SCENE[ev.icon] || SCENE.diya;
+      const standIn = (key === 'griha' && document.documentElement.dataset.griha) || art;   // a page may bring its own house picture
+      const lines = [
         ['p', 'day', fmtDate(day(ev.date), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })],
-        ['h3', 'script', pick(ev.name)],
-        ['p', '', fmtTime(ev.time) || t.tba],
-        ['p', '', pick(ev.place) || t.ptba]]);
+        ['h3', 'script', pick(ev.name)]];
+      if (ev.also) lines.push(   // a second day that shares the card
+        ['p', 'day next', fmtDate(day(ev.also.date), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })],
+        ['h3', 'script', pick(ev.also.name)]);
+      lines.push(['p', '', fmtTime(ev.time) || t.tba]);
+      // the wedding's venue has its own section below, so its card does not repeat it
+      if (!(ev.main && pick(D.venue.name))) lines.push(['p', '', pick(ev.place) || t.ptba]);
+      return scene(key, standIn, ICONS[ev.icon] || ICONS.diya, lines);
     });
     $('#eventList').replaceChildren(...list);
   }
@@ -127,7 +131,7 @@
     const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     const ymd = d => '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wedding Invitation//EN'];
-    D.events.forEach((ev, i) => {
+    D.events.flatMap(ev => ev.also ? [ev, { date: ev.also.date, name: ev.also.name, place: ev.place, time: '' }] : [ev]).forEach((ev, i) => {
       const start = new Date(ev.date + 'T' + (ev.time || '00:00'));
       lines.push('BEGIN:VEVENT', 'UID:wedding-' + i + '-' + ev.date, 'DTSTAMP:' + stamp(new Date()));
       if (ev.time) lines.push('DTSTART:' + stamp(start), 'DTEND:' + stamp(new Date(+start + 3 * 36e5)));

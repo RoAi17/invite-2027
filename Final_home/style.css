@@ -325,3 +325,5 @@ footer{--v1:rgba(250,232,196,.93);--v2:rgba(234,208,160,.6)}
 .s-griha .medal img{position:absolute;inset:0}
 .s-griha .words{width:min(calc(100% - 28px),430px)}
 .s-griha .words h3{font-size:clamp(24px,7vw,40px);line-height:1.3;text-wrap:balance}
+#venueBox a.vlink{display:block;color:inherit;text-decoration:none}
+.words .day.next{margin-top:8px;padding-top:10px;border-top:1px solid rgba(207,159,67,.55)}

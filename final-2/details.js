@@ -33,7 +33,8 @@ window.DETAILS = {
   /* time: e.g. "18:00" (24-hour clock). place: any text. */
   events: [
     { date: "2027-02-15", icon: "kalash", time: "",
-      name:  { en: "Griha Pravesh & Ramayan Path", hi: "गृह प्रवेश एवं रामायण पाठ" },
+      name:  { en: "Griha Pravesh", hi: "गृह प्रवेश" },
+      also:  { date: "2027-02-16", name: { en: "Akhand Ramayan", hi: "अखंड रामायण" } },   // second day, same card
       place: { en: "", hi: "" } },
     { date: "2027-02-18", icon: "haldi", time: "",
       name:  { en: "Haldi", hi: "हल्दी" },
@@ -47,9 +48,9 @@ window.DETAILS = {
   ],
 
   venue: {
-    name:    { en: "", hi: "" },
-    address: { en: "", hi: "" },
-    map: ""                        // paste the Google Maps share link here
+    name:    { en: "Dwarika Palace", hi: "द्वारिका पैलेस" },
+    address: { en: "Saidpur, Ghazipur, Uttar Pradesh 233304", hi: "सैदपुर, गाज़ीपुर, उत्तर प्रदेश 233304" },
+    map: "https://www.google.com/maps/search/?api=1&query=Dwarika+Palace%2C+Saidpur%2C+Ghazipur%2C+Uttar+Pradesh"
   },
 
   whatsapp: ""                     // with country code, digits only: "919876543210"

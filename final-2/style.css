@@ -318,3 +318,6 @@ footer{--v1:rgba(250,232,196,.93);--v2:rgba(234,208,160,.6)}
 .story>div,.hero-txt,.band.rsvp>h2,.band.rsvp>p,.venue>h2,.venue>#venueBox,.scene-head>h2,.scene-head>p{
   background-color:rgba(255,248,232,.82);box-shadow:0 0 22px 18px rgba(255,248,232,.82);border-radius:30px}
 .band.rsvp>h2,.band.rsvp>p,.venue>h2,.scene-head>h2,.scene-head>p{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+
+#venueBox a.vlink{display:block;color:inherit;text-decoration:none}
+.words .day.next{margin-top:8px;padding-top:10px;border-top:1px solid rgba(207,159,67,.55)}
